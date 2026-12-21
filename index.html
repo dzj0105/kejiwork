@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>课迹套件 · AI 加油包充值与专业版购买</title>
+  <meta name="description" content="免注册账号、免配置 API。课迹题库与课迹双端支持一次买断专业版与 29 元永不过期 AI 省心加油包。">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <path d="M9 8h6M9 12h4"></path>
+          </svg>
+        </span>
+        <span id="navBrandName">课迹套件</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#quick-import">一键导入</a>
+        <a href="#topup">AI 加油包</a>
+        <a href="#plans">专业版买断</a>
+        <a href="#guide" class="nav-hide-mobile">兑换步骤</a>
+        <a href="#faq" class="nav-hide-mobile">常见问题</a>
+        <a href="#downloads" class="nav-hide-mobile">下载安装</a>
+        <a href="#topup" class="nav-cta">立即充值</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">免注册账号 · 免填 API · 永不过期</div>
+          <h1>把备课、出卷和家校沟通<br>交给更省心的本地 AI</h1>
+          <p class="hero-lead">
+            无需申请账号，无需折腾密钥。新机打开即送 <strong>50 点</strong> 免费体验；想长期省心用，随时买一份 <strong>29 元加油包（1,000 点）</strong> 或 <strong>一次买断专业版</strong>，数据永远保存在你自己的电脑和手机里。
+          </p>
+          <div class="hero-actions">
+            <a href="#topup" class="btn btn-primary">充值 29 元 AI 加油包</a>
+            <a href="#quick-import" class="btn btn-secondary">已有兑换码？一键打开软件导入</a>
+          </div>
+          <div class="hero-notes">
+            <span>✓ 单安装包输入码即升级</span>
+            <span>✓ 失败 / 超时自动退点</span>
+            <span>✓ PC 充一次，手机同步共享</span>
+          </div>
+        </div>
+
+        <aside class="trust-card" aria-label="为什么不需要注册账号">
+          <h2>为什么我们不做繁琐账号？</h2>
+          <div class="trust-list">
+            <div class="trust-item">
+              <div class="trust-icon">1</div>
+              <div>
+                <strong>零隐私上云</strong>
+                <p>学生姓名、错题与试卷全留本地，不需要手机号注册，也不必担心云端停服丢数据。</p>
+              </div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-icon">2</div>
+              <div>
+                <strong>一串兑换码搞定</strong>
+                <p>下单后自动得到兑换码，复制粘贴进软件「设置 → 省心官方 AI / 版本与授权」立刻生效。</p>
+              </div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-icon">3</div>
+              <div>
+                <strong>永远不绑架数据</strong>
+                <p>哪怕免费体验到期或点数用完，已有题库、学生记录和备份导出功能永远免费可用。</p>
+              </div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-icon">4</div>
+              <div>
+                <strong>懂行老师也可自带 Key</strong>
+                <p>专业版同时保留自定义接口开关，既照顾小白老师开箱即用，也尊重老手自由度。</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 无脑一键导入软件 -->
+    <section id="quick-import" class="section">
+      <div class="container">
+        <div class="quick-card">
+          <div class="quick-head">
+            <div>
+              <span class="section-tag">零操作一键导入</span>
+              <h2>粘贴一整段订单消息，点一下直接打开软件自动导入</h2>
+              <p>不用手动挑代码、也不用去设置里找输入框——系统会自动从聊天记录或发卡消息里提取兑换码，并同时做好「协议拉起 + 剪贴板复制」双保险。</p>
+            </div>
+            <div class="quick-tools">
+              <button type="button" id="qiPasteBtn" class="btn btn-secondary">粘贴自剪贴板</button>
+              <button type="button" id="qiClearBtn" class="btn btn-ghost">清空</button>
+            </div>
+          </div>
+
+          <div id="qiUrlNotice" class="qi-banner is-info" style="display: none;"></div>
+
+          <label for="qiInput" class="sr-only">粘贴兑换码或整段发卡订单消息</label>
+          <textarea id="qiInput" class="qi-textarea" rows="3" placeholder="直接把发卡平台整段订单消息粘贴到这里，例如：&#10;感谢购买！您的课迹 AI 加油包兑换码：KJPT-ABCD-2345-6789（永不过期）"></textarea>
+
+          <div class="qi-meta-row">
+            <span class="qi-hint">支持加油包码 <code>KJPT-XXXX-XXXX-XXXX</code> 与专业版激活码 <code>KJPRO-...</code></span>
+            <button type="button" id="qiDemoBtn" class="qi-demo-link">测试演示体验（填入示例码看看效果）</button>
+          </div>
+
+          <div id="qiStatus" class="qi-status is-empty">
+            等待输入兑换码或订单消息……如果从带 <code>?code=...</code> 的发货链接点进来，这里会自动识别并填好。
+          </div>
+
+          <div id="qiLaunchGroup" class="qi-launch-group" style="display: none;">
+            <button type="button" id="qiLaunchBank" class="btn btn-primary btn-lg">
+              一键打开 课迹题库 自动导入
+            </button>
+            <button type="button" id="qiLaunchKeji" class="btn btn-secondary btn-lg qi-btn-keji">
+              一键打开 课迹（PC / 手机）自动导入
+            </button>
+          </div>
+
+          <div id="qiWechatTip" class="qi-banner is-warn" style="display: none;">
+            <strong>检测到你正在微信内置浏览器中打开：</strong>微信可能限制直接拉起其他软件。请点击右上角 <strong>「…」→ 在浏览器打开</strong> 即可一键唤起；同时我们<strong>已经帮你把纯净兑换码复制到剪贴板</strong>，你直接打开「课迹」或「课迹题库」，软件会自动识别并弹窗问你是否导入。
+          </div>
+
+          <div id="qiFallbackBox" class="qi-banner is-fallback" style="display: none;">
+            <div>
+              <strong>没自动弹出软件？别担心，已经帮你复制好纯净兑换码。</strong>
+              <p style="margin: 4px 0 0;">请直接打开电脑上的「课迹题库」或「课迹」，软件会自动识别剪贴板并弹窗确认导入（手机版同样适用）；如果还没安装，点右侧前往下载。</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0;">
+              <button type="button" id="qiCopyAgainBtn" class="btn btn-secondary" style="padding: 8px 14px; font-size: 13px;">再复制一次</button>
+              <a href="#downloads" class="btn btn-ghost" style="padding: 8px 14px; font-size: 13px;">去下载软件</a>
+            </div>
+          </div>
+
+          <div class="qi-footnote">
+            说明：需安装 <strong>课迹题库 v1.2.0-r90+</strong> 或 <strong>课迹双端 r6.1+</strong> 才支持协议自动拉起与剪贴板识别；旧版本也可直接粘贴进「设置 → 省心官方 AI / 版本与授权」。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI 加油包 -->
+    <section id="topup" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">AI 省心加油包 · 双引擎通用</span>
+          <h2>同一套点数，DeepSeek 与 GPT / Gemini 自由切换</h2>
+          <p>不用研究 API，也不用记两套积分。日常默认走高性价比 DeepSeek 基础档（1/2 点），遇到压轴难题或疑难手写再切 GPT / Gemini 进阶档（3/5 点）。</p>
+        </div>
+
+        <div id="tierGrid" class="tier-grid"></div>
+
+        <div id="topupGrid" class="topup-grid"></div>
+
+        <div class="calc-layout">
+          <div class="panel-card">
+            <h3>算算 1,000 点够你用多久？</h3>
+            <p class="panel-sub">拖动滑块按你的真实带课量估一估（按每周发反馈 + 拍照识错题 + 月度原卷识别估算）。</p>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="calcStudents">活跃学生人数</label>
+                <span class="slider-val"><span id="calcStudentsVal">6</span> 位</span>
+              </div>
+              <input id="calcStudents" type="range" min="1" max="30" value="6">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="calcLessons">每人每周上课次数</label>
+                <span class="slider-val"><span id="calcLessonsVal">2</span> 节</span>
+              </div>
+              <input id="calcLessons" type="range" min="1" max="4" value="2">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="calcPages">每月高精度识别原卷页数</label>
+                <span class="slider-val"><span id="calcPagesVal">20</span> 页</span>
+              </div>
+              <input id="calcPages" type="range" min="0" max="120" step="4" value="20">
+            </div>
+
+            <div class="calc-mode-toggle" role="group" aria-label="引擎使用偏好">
+              <button type="button" class="calc-pill is-active" data-calc-mode="standard">主要用 DeepSeek 基础档</button>
+              <button type="button" class="calc-pill" data-calc-mode="mixed">约 30% 难题切 GPT / Gemini</button>
+            </div>
+
+            <div class="calc-result">
+              <div class="calc-metric">
+                <span>预计每月消耗</span>
+                <strong id="calcMonthly">184 点</strong>
+              </div>
+              <div class="calc-metric">
+                <span>29 元加油包（1,000 点）可用</span>
+                <strong id="calcDuration">约 5.4 个月</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>透明扣点价目表</h3>
+            <p class="panel-sub">每次操作前都能心里有数；遇网络中断或识别失败，点数自动退回。</p>
+            <div id="rateList" class="rate-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 专业版买断 -->
+    <section id="plans" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">一次性买断专业版</span>
+          <h2>先免费试用，顺手了再买断</h2>
+          <p>同一份安装包原地输入 <code>KJPRO-...</code> 激活码即解锁，无需重装、不丢任何已有数据。</p>
+        </div>
+        <div id="earlyBirdBanner" class="early-bird-banner" style="display: none;"></div>
+        <div id="plansGrid" class="plans-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3 步兑换 -->
+    <section id="guide" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">零门槛兑换流程</span>
+          <h2>三步搞定，不到 30 秒</h2>
+          <p>不需要注册登录，也不需要填邮箱收验证码。</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">1</div>
+            <h3>选好加油包或专业版</h3>
+            <p>点击本页对应按钮前往发卡平台下单，付款后页面立即显示专属兑换码（<code>KJPT-...</code> 或 <code>KJPRO-...</code>）。</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">2</div>
+            <h3>打开软件粘贴兑换</h3>
+            <p>在「课迹题库」或「课迹 PC」打开 <strong>设置 → 版本与授权 / 省心官方 AI</strong>，粘贴激活码或加油包兑换码点确认。</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">3</div>
+            <h3>手机端自动跟随共享</h3>
+            <p>在课迹 PC 激活专业版并兑换加油包后，与 Android 手机局域网同步一次，手机自动解锁并共享同一份点数余额。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 可选自助查余额 -->
+    <section id="balance" class="section">
+      <div class="container">
+        <div class="balance-box">
+          <h3 style="margin: 0 0 4px;">自助查询 AI 点数余额（可选）</h3>
+          <p class="panel-sub" style="margin-bottom: 0;">通常直接打开软件「设置 → 省心官方 AI」就能实时看到剩余点数；如果你保存了设备识别码（<code>X-Keji-Machine</code>），也可以在这里查流水。</p>
+          <form id="balanceForm" class="balance-form">
+            <input id="balanceTokenInput" class="text-input" type="text" autocomplete="off" placeholder="输入设备识别码（软件内可查看，如 X-Keji-Machine）">
+            <button type="submit" class="btn btn-secondary">查询余额</button>
+          </form>
+          <div id="balanceTip" class="balance-tip"></div>
+          <div id="ledgerList" class="ledger-list" style="display: none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 下载区 -->
+    <section id="downloads" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">官方下载</span>
+          <h2>下载即享免费体验版 + 50 点额度</h2>
+          <p>同一安装包支持免费试用与输入激活码原地升级专业版。</p>
+        </div>
+        <div id="downloadsGrid" class="downloads-grid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">常见问题</span>
+          <h2>你可能最关心的几个问题</h2>
+        </div>
+        <div id="faqList" class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span>我需要注册账号密码才能买或充值吗？</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              不需要！现阶段全部采用「下单拿兑换码 → 软件内粘贴生效」的极简方式。买断激活码（<code>KJPRO-...</code>）支持断网永久离线验证；AI 加油包码（<code>KJPT-...</code>）兑换后绑定你的本地设备，不用记账号密码，也没有手机号隐私风险。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>以后换了新电脑，买断专业版和没用完的点数怎么办？</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              专业版买断激活码请妥善保存（或留好下单记录），在新电脑重装软件后重新输入即可离线激活。没用完的 AI 点数如需迁移到新设备，联系下方客服微信提供原下单凭据，即可帮你核实并转移剩余点数（后续用户量大了再上线自愿绑定的邮箱找回功能）。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>29 元加油包的 1,000 点会按月过期吗？</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              不会。点数永不过期、不按月清零，寒暑假暂停上课也不浪费。可以随时再兑换新的加油包叠加累计；并且如果遇到网络中断或接口异常，系统会自动退回本次预占点数。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>我在电脑端买了专业版和加油包，手机端还要再买一次吗？</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              不需要。「课迹双端专业版」和「课迹全套专业版」都已包含 Windows PC 与 Android 手机双端权益。只要在电脑端激活并兑换加油包，通过一次局域网同步，手机就会自动解锁专业版并共享同一份 AI 点数余额。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>如果我不充 AI 点数，软件还能正常用吗？</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              完全可以。课迹与课迹题库坚持「本地离线优先」：即使点数用完，你依然可以查题、复核、手动出卷打印、管理学生课次与账本、使用个人本地模板和 7×3 离线话术、以及随时完整备份与导出数据。专业版老师也可以自由切换「自带 API Key」。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerBrandName">课迹套件</strong>
+        <span style="margin: 0 8px;">·</span>
+        <span id="footerCopyright">© 2026 课迹套件 · 本地优先 · 数据归老师本人所有</span>
+        <span id="footerIcp"></span>
+        <div style="margin-top: 6px;">
+          <a id="footerAfdianLink" href="https://afdian.com/a/kejiwork" target="_blank" rel="noopener noreferrer" style="color: var(--jade-dark); font-weight: 600; text-decoration: underline;">官方爱发电主页：https://afdian.com/a/kejiwork</a>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <button type="button" id="copyWechatFooter" class="btn btn-secondary" style="padding: 7px 14px; font-size: 13px;">联系客服 / 售后</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 下单与兑换引导弹窗 -->
+  <div id="orderModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button type="button" id="modalClose" class="modal-close" aria-label="关闭弹窗">×</button>
+      <div class="card-badge" id="modalBadge" style="background: var(--jade-soft); color: var(--jade-dark);">订单说明</div>
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <div id="modalPrice" class="modal-price"></div>
+      <p id="modalDesc" class="modal-desc"></p>
+
+      <div id="modalConfigWarn" class="modal-warn" style="display: none;">
+        站长提示：当前商品链接尚未在 <code>config.js</code> 中填写。上线前请把面包多 / 爱发电 / 微信小店的商品链接填入对应 <code>buyUrl</code>，此处按钮就会自动直达付款页。
+      </div>
+
+      <div class="modal-steps">
+        <strong id="modalStepTitle">购买与兑换 3 步走</strong>
+        <ol id="modalStepsList"></ol>
+      </div>
+
+      <div class="qr-wrap">
+        <div id="modalQrBox" class="qr-box"></div>
+        <div style="font-size: 13px; color: var(--ink-muted); flex: 1;">
+          <strong style="color: var(--ink); display: block; margin-bottom: 3px;">需要换机找回或人工协助？</strong>
+          微信号：<code id="modalWechat">-</code>
+          <div style="margin-top: 6px;">
+            <button type="button" id="modalCopyWechat" class="btn btn-ghost" style="padding: 5px 11px; font-size: 12px;">复制微信号</button>
+          </div>
+        </div>
+      </div>
+
+      <a id="modalBuyLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">前往发卡平台下单</a>
+      <button type="button" id="modalGoQuickImport" class="btn btn-ghost btn-block" style="margin-top: 8px;">已拿到兑换码？去一键打开软件导入 →</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
